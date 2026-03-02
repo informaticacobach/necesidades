@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Asesoría - Mariano Balleza</title>
+    <style>
+        :root { --rojo: #e31e24; --azul: #3b5998; --gris-claro: #f8f9fa; }
+        body { font-family: 'Segoe UI', sans-serif; background: #eceff1; display: flex; justify-content: center; padding: 20px; }
+        .card { 
+            background: white; width: 100%; max-width: 600px; padding: 35px; 
+            border-radius: 12px; border-left: 10px solid var(--rojo);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .header { text-align: center; border-bottom: 2px solid #eee; margin-bottom: 20px; padding-bottom: 10px; }
+        h2 { color: var(--azul); margin: 0; font-size: 20px; }
+        p { color: #666; font-size: 14px; }
+        
+        label { display: block; margin-top: 15px; font-weight: 600; color: #333; }
+        select, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 6px; border: 1.5px solid #ccc; box-sizing: border-box; }
+        textarea { height: 100px; resize: none; }
+        
+        .radio-group { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .radio-item { background: var(--gris-claro); padding: 10px; border-radius: 5px; font-size: 13px; display: flex; align-items: center; border: 1px solid #ddd; }
+        .radio-item input { margin-right: 10px; width: auto; }
+
+        button { background: var(--rojo); color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 25px; font-size: 16px; }
+        button:hover { background: #b31419; }
+        .success-msg { display: none; color: #155724; background: #d4edda; padding: 15px; border-radius: 5px; text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h2>DETECCIÓN DE NECESIDADES DE ASESORÍA</h2>
+        <p>Atención a Jefaturas de Enseñanza - Secundaria Mariano Balleza</p>
+    </div>
+
+    <div id="successBanner" class="success-msg">✅ Solicitud enviada con éxito. Los Jefes de Enseñanza procesarán su información.</div>
+
+    <form id="asesoriaForm">
+        <label>Nombre del Docente:</label>
+        <select name="docente" required>
+            <option value="">-- Seleccione su nombre --</option>
+            <option>AMANDA SOLEDAD TERRONES G.</option><option>ANA I. QUINTANA</option>
+            <option>ANTONIO ARÁMBULA</option><option>CARLOS TARANGO HERNÁNDEZ</option>
+            <option>CHRISTIAN MEZA VÁZQUEZ</option><option>CLAUDIA GONZÁLEZ</option>
+            <option>CLAUDIA LARES</option><option>EDGAR E. ALAMILLO</option>
+            <option>EFRÉN RODRÍGUEZ R.</option><option>ERICK SIFUENTES</option>
+            <option>ERIKA REYES</option><option>GERARDO CASTRO</option>
+            <option>GISELA GONZÁLEZ</option><option>IRVING J. ALONSO</option>
+            <option>JUDITH ABIGAIL LÓPEZ</option><option>LIZULY GONZÁLEZ</option>
+            <option>LUIS DIAZ</option><option>LUIS FRANCISCO CECEÑAS</option>
+            <option>MA DEL RAYO HERRERA</option><option>MA. DE LA LUZ FLORES</option>
+            <option>MARIO A. SIERRA</option><option>MIGUEL MADERA</option>
+            <option>MONSERRAT ACOSTA T.</option><option>NORMA E. MUÑOZ</option>
+            <option>OLGA A. LÓPEZ T.</option><option>OLIVIA PÉREZ</option>
+            <option>OMAR E. HERRERA</option><option>PRISCILA ALVARADO M.</option>
+            <option>QUETZALLLI TERRAZAS SALAZAR</option><option>SILVIA JUÁREZ</option>
+            <option>WINNIBER TERRAZAS</option>
+        </select>
+
+        <label>Asignatura:</label>
+        <select name="asignatura" required>
+            <option value="">-- Seleccione su Asignatura --</option>
+            <optgroup label="Lenguajes">
+                <option>Español</option>
+                <option>Inglés</option>
+                <option>Artes</option>
+            </optgroup>
+            <optgroup label="Saberes y P. Científico">
+                <option>Matemáticas</option>
+                <option>Biología</option>
+                <option>Física</option>
+                <option>Química</option>
+            </optgroup>
+            <optgroup label="Ética, Naturaleza y Sociedades">
+                <option>Geografía</option>
+                <option>Historia</option>
+                <option>Formación Cívica y Ética</option>
+            </optgroup>
+            <optgroup label="De lo Humano y lo Comunitario">
+                <option>Tecnología</option>
+                <option>Educación Física</option>
+                <option>Vida Saludable / Socioemocional</option>
+            </optgroup>
+        </select>
+
+        <label>¿En qué área requiere apoyo prioritario?</label>
+        <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Planeación Didáctica" required> Planeación</div>
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Evaluación Formativa"> Evaluación</div>
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Gestión de Disciplina"> Gestión/Disciplina</div>
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Materiales Educativos"> Materiales LTG</div>
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Inclusión y Rezago"> Inclusión</div>
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Trabajo por Proyectos"> Proyectos</div>
+            <div class="radio-item"><input type="radio" name="area_apoyo" value="Otra área"> Otra área</div>
+        </div>
+
+        <label>Especifique su necesidad o duda técnica:</label>
+        <textarea name="descripcion" required placeholder="Describa puntualmente en qué le gustaría que el Jefe de Enseñanza le asesorara durante su visita..."></textarea>
+
+        <button type="submit" id="btnSubmit">ENVIAR A JEFATURA DE ENSEÑANZA</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("asesoriaForm").onsubmit = function(event) {
+        event.preventDefault();
+        const btn = document.getElementById("btnSubmit");
+        btn.disabled = true; btn.innerText = "PROCESANDO...";
+
+        // URL DE TU NUEVO SCRIPT
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwvTYMLDCRgOKmwxMHMEWur7cPO--3KRudfsoLxEFV0f-_bEqFbnIsvzHLkF7UIapL-/exec'; 
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(this) })
+        .then(res => {
+            document.getElementById("successBanner").style.display = "block";
+            this.reset();
+            btn.disabled = false; btn.innerText = "ENVIAR A JEFATURA DE ENSEÑANZA";
+            setTimeout(() => { document.getElementById("successBanner").style.display = "none"; }, 5000);
+        })
+        .catch(err => {
+            alert("Error al enviar. Intente de nuevo.");
+            btn.disabled = false; btn.innerText = "ENVIAR A JEFATURA DE ENSEÑANZA";
+        });
+    };
+</script>
+
+</body>
+</html>
